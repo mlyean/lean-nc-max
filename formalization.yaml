@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Maximizing the sum of arcs and chains in 3-noncrossing set partitions"
+  description: >-
+    A Lean 4 and Mathlib formalization of the two main theorems of the paper
+    "Maximizing the sum of arcs and chains in 3-noncrossing set partitions".
+    For a set partition of [n] = {1, ..., n}, an arc is a pair i < j of
+    consecutive elements of a part, and a k-chain is a sequence
+    i_0 < i_1 < ... < i_{k+2} in which every (i_j, i_{j+2}) is an arc; m and
+    m_odd count the maximal chains and the maximal chains of odd length.
+    Theorem 1.2: for every 3-noncrossing set partition of [n], the number of
+    arcs plus m_odd is at most the number of arcs plus m, which is at most
+    nu(n) = floor(n(n+6)/12). Theorem 1.3: the number K_n of 3-noncrossing set
+    partitions attaining |Arc| + m_odd = nu(n) is n / gcd(n, 6) for n != 7,
+    and K_7 = 8. The proof follows the paper: an upper bound via a graph on
+    the parts and Mantel's theorem, a structural description of extremal set
+    partitions (rainbows and outer arcs) in terms of compositions of n, and a
+    count of the admissible compositions; the cases n <= 7 are checked by
+    kernel evaluation.
+  authors:
+    - "Ming Yean Lim"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ming Yean Lim"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A18", "05A15", "05C35"]
+
+sources:
+  # TODO: add `id` and `location` (e.g. the arXiv identifier and URL) once the paper is public.
+  - title: "Maximizing the sum of arcs and chains in 3-noncrossing set partitions"
+    authors:
+      - "Ming Yean Lim"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Theorems 1.2 and 1.3 of the paper are formalized in full, for set
+    partitions of [n] with n >= 1, together with the lemmas, propositions and
+    tables of Sections 2-8 that their proofs use. The connection with the
+    unitriangular groups UT_n(q) discussed in the paper is out of scope.
+    Remarks 8.2 and 8.8 of the paper are not formalized (they are not used).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # Axioms declared by this project (none). The standard axioms used by the
+  # main results are listed under main_results.
+  axioms: []
+  main_results:
+    - declaration: "NCMax.theorem_1_2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NCMax.theorem_1_3"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code, with the Lean toolchain, Mathlib, and a proof-checking subagent that compared
+        the definitions and statements with the paper.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The author asked for each result of the paper to be formalized as
+        stated, and approved the deviations from the paper's formulation.
+  spend_usd: "not tracked"
+  notes: >-
+    The author of the paper directed the formalization, set its conventions,
+    and approved the deviations listed under fidelity. The Lean code was
+    written by Claude Code (Claude Opus 5.5).
+
+fidelity:
+  divergences: >-
+    None in the statements of Theorems 1.2 and 1.3. In the encoding, a set
+    partition of [n] is a Finpartition of Finset.Icc 1 n; a chain is a
+    strictly increasing List of natural numbers; m, m_odd and K_n are
+    Set.ncard of the corresponding (finite) sets. Inside the proof, the
+    general lemmas are stated for set partitions of any finite set of natural
+    numbers rather than only [n], which replaces the paper's order-preserving
+    relabelings by restrictions, and type(X, Y) is defined directly as the
+    run lengths of the colored word of the union of X and Y (the same
+    composition as in the paper). Justification gaps in the paper's proofs
+    are filled in, as described in the implementation notes of the module
+    docstrings.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Ming Yean Lim"
+  notes: >-
+    The author of the paper audited Challenge.lean (the definitions and the
+    statements of Theorems 1.2 and 1.3) against the paper. Before that, a
+    Claude proof-checking subagent compared the definitions and the two
+    statements with Section 1 of the paper and found them faithful. The
+    definitions were
+    also evaluated in Lean (NCMax/Check.lean) on all set partitions of [n]
+    for n <= 9: the maxima equal
+    nu(n), K_1, ..., K_9 = 1, 1, 1, 2, 5, 1, 8, 4, 3, and the extremal set
+    partitions for n <= 7 agree with Table 2 of the paper. The proofs are
+    checked by the Lean kernel, and Comparator checks Solution.lean against
+    Challenge.lean.
+
+alignment:
+  namespace: "NCMax"
+  statements:
+    - source: "Theorem 1.2"
+      lean: "NCMax.theorem_1_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated in Challenge.lean, proved in Solution.lean."
+    - source: "Theorem 1.3"
+      lean: "NCMax.theorem_1_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Stated in Challenge.lean, proved in Solution.lean."
+
+acknowledgements: >-
+  Mathlib, in particular its Turan graph theory (used for Mantel's theorem);
+  Lean's Comparator.

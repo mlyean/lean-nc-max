@@ -1,0 +1,36 @@
+# Builds the doc-gen4 documentation (NCMax:docs, Challenge:docs, Solution:docs) with
+# leanprover-community/docgen-action and deploys it to GitHub Pages.
+#
+# The action documents the targets listed in `defaultTargets` of lakefile.toml and assumes that
+# the Lake package is the repository root, so this workflow is only active when this directory
+# is the root of a GitHub repository. It builds and deploys only on push events.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+# The documentation is then served at <pages-url>/docs/ (start at <pages-url>/docs/NCMax.html).
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: leanprover/lean-action@v1.7.1
+
+      # docgen-action has no releases.
+      - uses: leanprover-community/docgen-action@main

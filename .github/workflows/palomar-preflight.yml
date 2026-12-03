@@ -1,0 +1,26 @@
+# Palomar mechanical preflight (https://submit.palomar-registry.org/llms.txt).
+#
+# This runs Palomar's own reusable verification workflow on the pushed commit. It is only active
+# when this directory is the root of a public GitHub repository. Before submitting, re-pin both
+# the `uses:` reference and `pipeline_commit` to the same, current full commit of
+# PalomarRegistry/PalomarSubmission, run this workflow, and submit only if the report says
+# `status: pass`.
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+      request_id: ncmaxpreflt1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
