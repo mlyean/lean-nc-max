@@ -1,6 +1,6 @@
 # Arcs and chains in 3-noncrossing set partitions
 
-A Lean 4 and Mathlib formalization of the main theorems of M. Y. Lim, [*Maximizing the sum of arcs and chains in 3-noncrossing set partitions*](TODO).
+A Lean 4 and Mathlib formalization of the main theorems of M. Y. Lim, [*Maximizing the sum of arcs and chains in 3-noncrossing set partitions*](https://arxiv.org/abs/2612.04923).
 
 - **Theorem 1.2.** For $n\ge0$ and every 3-noncrossing set partition $\Lambda$ of $[n]$,
   $\lvert\mathrm{Arc}(\Lambda)\rvert+m_\mathrm{odd}(\Lambda)\le\lvert\mathrm{Arc}(\Lambda)\rvert+m(\Lambda)\le\nu(n)=\lfloor n(n+6)/12\rfloor$.

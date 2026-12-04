@@ -30,10 +30,10 @@ classification:
   msc2020: ["05A18", "05A15", "05C35"]
 
 sources:
-  # TODO: add `id` and `location` (e.g. the arXiv identifier and URL) once the paper is public.
   - title: "Maximizing the sum of arcs and chains in 3-noncrossing set partitions"
     authors:
       - "Ming Yean Lim"
+    id: "https://arxiv.org/abs/2612.04923"
     type: "paper"
     relationship: "formalizes"
     author_endorsement: "participated"
